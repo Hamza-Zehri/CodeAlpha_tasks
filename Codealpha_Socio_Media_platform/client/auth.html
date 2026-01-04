@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socio | Professional Networking</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="auth-wrapper">
+    <div class="auth-card glass-panel">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h1 class="gradient-text" style="font-size: 3rem; margin-bottom: 8px;">Socio</h1>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Professional social connection, evolved.</p>
+        </div>
+
+        <div id="login-form">
+            <div style="margin-bottom: 24px;">
+                <label style="display:block; margin-bottom:8px; font-weight:600; font-size:0.9rem">EMAIL ADDRESS</label>
+                <input type="email" id="email" class="modern-input" placeholder="name@company.com" required>
+            </div>
+            <div style="margin-bottom: 30px;">
+                <label style="display:block; margin-bottom:8px; font-weight:600; font-size:0.9rem">PASSWORD</label>
+                <input type="password" id="password" class="modern-input" placeholder="••••••••" required>
+            </div>
+            <button onclick="login()" id="login-btn" class="modern-btn" style="width:100%">
+                Sign In <i class="fas fa-arrow-right"></i>
+            </button>
+            <p style="margin-top: 32px; text-align: center; color: var(--text-muted); font-size: 0.95rem;">
+                New to Socio? <a href="#" onclick="toggleAuth()" style="color: var(--primary); font-weight: 600;">Create
+                    account</a>
+            </p>
+        </div>
+
+        <div id="register-form" style="display: none;">
+            <div style="margin-bottom: 20px;">
+                <label style="display:block; margin-bottom:8px; font-weight:600; font-size:0.9rem">FULL NAME</label>
+                <input type="text" id="reg-username" class="modern-input" placeholder="John Doe" required>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="display:block; margin-bottom:8px; font-weight:600; font-size:0.9rem">EMAIL ADDRESS</label>
+                <input type="email" id="reg-email" class="modern-input" placeholder="name@company.com" required>
+            </div>
+            <div style="margin-bottom: 30px;">
+                <label style="display:block; margin-bottom:8px; font-weight:600; font-size:0.9rem">PASSWORD</label>
+                <input type="password" id="reg-password" class="modern-input" placeholder="••••••••" required>
+            </div>
+            <button onclick="register()" id="register-btn" class="modern-btn" style="width:100%">
+                Get Started <i class="fas fa-bolt"></i>
+            </button>
+            <p style="margin-top: 32px; text-align: center; color: var(--text-muted); font-size: 0.95rem;">
+                Already have an account? <a href="#" onclick="toggleAuth()"
+                    style="color: var(--primary); font-weight: 600;">Sign in</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

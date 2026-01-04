@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | CodeAlpha Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">CodeAlpha</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+        </div>
+        <div class="nav-icons">
+            <a href="login.html" class="nav-link" id="auth-link">Login</a>
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Your Shopping Cart</h1>
+        <div id="cart-content">
+            <!-- Cart items or empty message -->
+        </div>
+
+        <div id="cart-summary" class="cart-summary" style="display: none;">
+            <h2>Order Summary</h2>
+            <div style="display: flex; justify-content: space-between; margin: 1rem 0;">
+                <span>Total Amount:</span>
+                <span id="total-amount"
+                    style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">Rs.0.00</span>
+            </div>
+            <button class="btn-auth" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-bottom">
+            <div class="task-info">
+                &copy; 2025 CodeAlpha Store. All rights reserved.
+            </div>
+            <div class="task-info">
+                Hamza Asad Task 1 for Full stack Development
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Specific logic for cart page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCart();
+        });
+
+        function renderCart() {
+            const container = document.getElementById('cart-content');
+            const summary = document.getElementById('cart-summary');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 4rem 0;">
+                        <i class="fas fa-shopping-basket" style="font-size: 4rem; opacity: 0.2; margin-bottom: 1.5rem;"></i>
+                        <h2>Your cart is empty</h2>
+                        <a href="index.html" class="nav-link" style="color: var(--primary); display: block; margin-top: 1rem;">Go shopping</a>
+                    </div>
+                `;
+                summary.style.display = 'none';
+                return;
+            }
+
+            summary.style.display = 'block';
+            container.innerHTML = `
+                <div class="cart-list">
+                    ${cart.map((item, index) => `
+                        <div class="cart-item">
+                            <img src="${item.imageUrl}" class="cart-item-img">
+                            <div style="flex-grow: 1;">
+                                <h3>${item.name}</h3>
+                                <p style="color: var(--text-muted)">Rs.${item.price.toFixed(2)}</p>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <button onclick="updateQty(${index}, -1)" class="btn-add" style="background: var(--bg-dark);">-</button>
+                                <span>${item.quantity}</span>
+                                <button onclick="updateQty(${index}, 1)" class="btn-add" style="background: var(--bg-dark);">+</button>
+                                <button onclick="removeItem(${index})" style="color: #ef4444; background: none; margin-left: 1rem;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            updateTotal();
+        }
+
+        function updateQty(index, delta) {
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCart();
+            updateCartCount();
+            renderCart();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            saveCart();
+            updateCartCount();
+            renderCart();
+        }
+
+        function updateTotal() {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('total-amount').innerText = `Rs.${total.toFixed(2)}`;
+        }
+
+        async function checkout() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                alert('Please login to complete your order.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            try {
+                const response = await fetch(`${API_URL}/orders`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ items: cart, total_price: total })
+                });
+
+                if (response.ok) {
+                    alert('Order placed successfully! Thank you for shopping with us.');
+                    cart = [];
+                    saveCart();
+                    window.location.href = 'index.html';
+                } else {
+                    alert('Order failed. Please try again.');
+                }
+            } catch (err) {
+                console.error('Checkout error:', err);
+                alert('An error occurred during checkout.');
+            }
+        }
+    </script>
+</body>
+
+</html>

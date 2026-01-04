@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | CodeAlpha Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">CodeAlpha</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+        </div>
+        <div class="nav-icons">
+            <a href="login.html" class="nav-link" id="auth-link">Login</a>
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div id="product-detail" class="product-detail-container"
+            style="display: flex; gap: 4rem; margin-top: 2rem; flex-wrap: wrap;">
+            <!-- Product details will be loaded here -->
+            <div class="loading">Loading product details...</div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <span class="footer-brand-modern">CodeAlpha</span>
+                <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.875rem;">Premium tech and lifestyle
+                    essentials.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Collections</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="task-info">
+                &copy; 2025 CodeAlpha Store. All rights reserved.
+            </div>
+            <div class="task-info">
+                Hamza Asad Task 1 for Full stack Development
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            if (productId) {
+                fetchProductDetail(productId);
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+
+        async function fetchProductDetail(id) {
+            try {
+                const response = await fetch(`${API_URL}/products/${id}`);
+                const product = await response.json();
+                renderProductDetail(product);
+            } catch (err) {
+                console.error('Error fetching product details:', err);
+                document.getElementById('product-detail').innerHTML = '<p>Product not found.</p>';
+            }
+        }
+
+        function renderProductDetail(product) {
+            document.getElementById('product-detail').innerHTML = `
+                <div style="flex: 1; min-width: 300px;">
+                    <img src="${product.image_url}" alt="${product.name}" style="width: 100%; border-radius: 1.5rem; box-shadow: var(--shadow-lg);">
+                </div>
+                <div style="flex: 1; min-width: 300px;">
+                    <h1 style="font-size: 3rem; margin-bottom: 1rem;">${product.name}</h1>
+                    <p style="font-size: 1.5rem; color: var(--primary); font-weight: 700; margin-bottom: 2rem;">Rs.${product.price.toFixed(2)}</p>
+                    <p style="color: var(--text-muted); font-size: 1.125rem; margin-bottom: 2.5rem; line-height: 1.8;">${product.description}</p>
+                    <div style="display: flex; gap: 1.5rem;">
+                        <button class="btn-auth" style="margin-top: 0; padding: 1rem 2.5rem;" onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.image_url}')">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                        <a href="index.html" class="nav-link" style="display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-arrow-left"></i> Back to Shop
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+
+</html>

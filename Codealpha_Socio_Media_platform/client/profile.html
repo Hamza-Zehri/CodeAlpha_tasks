@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socio | User Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .cover-photo {
+            height: 240px;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+
+        .profile-info-card {
+            margin-top: -60px;
+            padding: 0 40px 40px 40px;
+            text-align: left;
+        }
+
+        .profile-avatar-large {
+            width: 140px;
+            height: 140px;
+            border-radius: 30px;
+            border: 6px solid var(--bg-card);
+            object-fit: cover;
+            background: var(--bg-card);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 32px;
+            border-bottom: 1px solid var(--glass-border);
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .tab-item {
+            padding: 16px 0;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .tab-item.active {
+            color: var(--primary);
+        }
+
+        .tab-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-layout">
+        <!-- Sidebar (Same as Index) -->
+        <aside class="sidebar glass-panel">
+            <h1 class="gradient-text" style="font-size: 2rem; margin-bottom: 40px; text-align:center">Socio</h1>
+            <nav style="flex: 1;">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i> <span class="nav-text">Home Feed</span>
+                </a>
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-search"></i> <span class="nav-text">Explore</span>
+                </a>
+                <a href="profile.html" id="my-profile-link" class="nav-item active">
+                    <i class="fas fa-user-circle"></i> <span class="nav-text">My Profile</span>
+                </a>
+            </nav>
+            <div style="border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                <button onclick="logout()" class="nav-item"
+                    style="width:100%; border:none; background:transparent; cursor:pointer">
+                    <i class="fas fa-sign-out-alt"></i> <span class="nav-text">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Profile Content -->
+        <main style="grid-column: span 2;">
+            <div class="glass-panel" style="margin-bottom: 30px; overflow:hidden">
+                <div class="cover-photo"></div>
+                <div class="profile-info-card">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-end">
+                        <img id="profile-avatar" src="" class="profile-avatar-large">
+                        <div id="action-buttons">
+                            <!-- Follow or Edit button injected here -->
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <h1 id="profile-name" style="font-size: 2.2rem; margin-bottom:4px">Username</h1>
+                        <p id="profile-bio" style="color:var(--text-muted); font-size:1.1rem; max-width:600px"></p>
+                    </div>
+
+                    <div style="display:flex; gap:32px; margin-top:24px">
+                        <div style="text-align:center">
+                            <span id="stat-posts"
+                                style="font-size:1.4rem; font-weight:700; color:var(--text-main); display:block">0</span>
+                            <span
+                                style="color:var(--text-muted); font-size:0.9rem; font-weight:600; text-transform:uppercase; letter-spacing:1px">Posts</span>
+                        </div>
+                        <div style="text-align:center">
+                            <span id="stat-followers"
+                                style="font-size:1.4rem; font-weight:700; color:var(--text-main); display:block">0</span>
+                            <span
+                                style="color:var(--text-muted); font-size:0.9rem; font-weight:600; text-transform:uppercase; letter-spacing:1px">Followers</span>
+                        </div>
+                        <div style="text-align:center">
+                            <span id="stat-following"
+                                style="font-size:1.4rem; font-weight:700; color:var(--text-main); display:block">0</span>
+                            <span
+                                style="color:var(--text-muted); font-size:0.9rem; font-weight:600; text-transform:uppercase; letter-spacing:1px">Following</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab-item active">Recent Posts</div>
+                <div class="tab-item">Media</div>
+                <div class="tab-item">About</div>
+            </div>
+
+            <div id="profile-posts">
+                <!-- Posts injected here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-modal"
+        style="display:none; position:fixed; inset:0; background:rgba(255,255,255,0.8); backdrop-filter:blur(10px); z-index:1000; justify-content:center; align-items:center">
+        <div class="glass-panel" style="width:100%; max-width:500px; padding:40px">
+            <h2 style="margin-bottom:30px">Edit Your Profile</h2>
+            <div style="margin-bottom:20px">
+                <label style="display:block; margin-bottom:8px">Profile Bio</label>
+                <textarea id="edit-bio" class="modern-input" style="height:100px"></textarea>
+            </div>
+            <div style="margin-bottom:30px">
+                <label style="display:block; margin-bottom:8px">Avatar URL</label>
+                <input type="text" id="edit-avatar" class="modern-input">
+            </div>
+            <div style="display:flex; gap:16px">
+                <button onclick="closeEditModal()" class="modern-btn"
+                    style="flex:1; background:var(--glass)">Cancel</button>
+                <button onclick="saveProfile()" class="modern-btn" style="flex:1">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/profile.js"></script>
+</body>
+
+</html>
